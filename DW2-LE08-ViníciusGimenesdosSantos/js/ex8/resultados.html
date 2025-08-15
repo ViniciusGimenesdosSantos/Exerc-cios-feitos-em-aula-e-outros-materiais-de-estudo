@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Elementos da Matriz</h1>
+    <ul id="resultado"></ul>
+
+    <script>
+        // Recupera a matriz do armazenamento local e exibe os elementos
+        const matriz = JSON.parse(localStorage.getItem("matriz"));
+        const resultadoDiv = document.getElementById("resultado");
+
+        // Exibe todos os elementos da matriz
+        matriz.forEach(linha => {
+            linha.forEach(elemento => {
+                const item = document.createElement("li");
+                item.textContent = elemento;
+                resultadoDiv.appendChild(item);
+            });
+        });
+    </script>
+</body>
+</html>

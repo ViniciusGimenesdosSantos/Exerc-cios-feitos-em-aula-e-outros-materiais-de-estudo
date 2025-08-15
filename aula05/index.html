@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Media final de DW2</title>
+</head>
+<body>
+    <fieldset>
+        <legend>Lançamento de notas:</legend>
+    <form  id="media" action="#" method="post">
+        <label for="avaliacao1">Avaliação 1</label>
+        <input type="text" id="avaliacao1" placeholder="Digite a nota">
+        <label for="avaliacao2">Avaliação 2</label>
+        <input type="text" id="avaliacao2" placeholder="Digite a nota">
+        <label for="projeto1">Projeto 1</label>
+        <input type="text" id="projeto1" placeholder="Digite a nota">
+        <label for="projeto2">Projeto 2</label>
+        <input type="text" id="projeto2" placeholder="Digite a nota">
+        <label for="pdiaria">Particpação diária</label>
+        <input type="text" id="pdiaria" placeholder="Digite a nota">
+    </fieldset>
+    <fieldset>
+        <legend>Lançamento do total de faltas do semestre</legend>
+        <label for="totalfaltas">Total de faltas</label>
+        <input type="text" id="totalfaltas" placeholder="Digite o total de faltas">
+    </fieldset>
+    </form>
+    <button id="calcularmedia" onclick="calcularmediafinal()">Calcular média final</button>
+    <button id="limpar" onclick="limparnotas()">Limpar</button>
+    <br>
+    <hr>
+    <p>
+        <span>Média final:</span>
+        <span id="resultado"></span>
+    </p>
+    <p>
+        <span>Resultado final:</span>
+        <span id="resultado"></span>
+    </p>
+    
+    <script src="util.js"></script>
+</body>
+</html>

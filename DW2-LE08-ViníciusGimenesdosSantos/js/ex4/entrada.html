@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+    <h1>Preencha o vetor com valores de 1 a 4</h1>
+    <form id="form">
+        <div id="inputs"></div>
+        <button type="button" onclick="inverterVetor()">Exibir em Ordem Inversa</button>
+    </form>
+
+    <script>
+        // Função para criar 4 campos de entrada para valores entre 1 e 4
+        function criarCampos() {
+            const inputsDiv = document.getElementById("inputs");
+            for (let i = 0; i < 4; i++) {
+                const input = document.createElement("input");
+                input.type = "number";
+                input.placeholder = `Valor ${i + 1}`;
+                input.min = 1;
+                input.max = 4;
+                input.required = true;
+                inputsDiv.appendChild(input);
+                inputsDiv.appendChild(document.createElement("br"));
+            }
+        }
+
+        // Função para inverter a ordem dos elementos e enviar para a página de saída
+        function inverterVetor() {
+            const valores = Array.from(document.querySelectorAll("#inputs input"))
+                .map(input => Number(input.value));
+            const inverso = valores.reverse();
+            localStorage.setItem("inverso", JSON.stringify(inverso));
+            window.location.href = "resultados.html";
+        }
+
+        // Inicializa os campos ao carregar a página
+        criarCampos();
+    </script>
+</body>
+</html>

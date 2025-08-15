@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Vetor na Ordem Inversa</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Recupera o vetor invertido do armazenamento local e exibe o resultado
+        const inverso = JSON.parse(localStorage.getItem("inverso"));
+        document.getElementById("resultado").textContent = `Vetor em ordem inversa: ${inverso.join(", ")}`;
+    </script>
+</body>
+</html>

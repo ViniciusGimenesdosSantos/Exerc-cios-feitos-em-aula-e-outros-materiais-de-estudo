@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Números Maiores que 15</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Recupera os números filtrados do armazenamento local e exibe o resultado
+        const maioresQueLimite = JSON.parse(localStorage.getItem("maioresQueLimite"));
+        document.getElementById("resultado").textContent = `Números maiores que 15: ${maioresQueLimite.join(", ")}`;
+    </script>
+</body>
+</html>

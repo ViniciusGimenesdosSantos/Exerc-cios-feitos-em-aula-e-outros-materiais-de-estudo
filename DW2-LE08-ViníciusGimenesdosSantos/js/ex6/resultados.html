@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Contagem das Frutas</h1>
+    <ul id="resultado"></ul>
+
+    <script>
+        // Recupera a contagem das frutas do armazenamento local e exibe o resultado
+        const contagem = JSON.parse(localStorage.getItem("contagemFrutas"));
+        const resultadoDiv = document.getElementById("resultado");
+
+        // Exibe cada fruta e sua contagem em uma lista
+        for (const fruta in contagem) {
+            const item = document.createElement("li");
+            item.textContent = `${fruta}: ${contagem[fruta]} vezes`;
+            resultadoDiv.appendChild(item);
+        }
+    </script>
+</body>
+</html>

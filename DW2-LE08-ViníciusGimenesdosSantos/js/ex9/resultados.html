@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Soma dos Elementos da Matriz</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Recupera a soma do armazenamento local e exibe o resultado
+        const soma = localStorage.getItem("soma");
+        document.getElementById("resultado").textContent = `A soma de todos os elementos da matriz é: ${soma}`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+    <h1>Preencha o vetor com 10 números</h1>
+    <form id="form">
+        <div id="inputs"></div>
+        <label for="multiplicador">Digite o número para multiplicar:</label>
+        <input type="number" id="multiplicador" required>
+        <br><br>
+        <button type="button" onclick="multiplicarElementos()">Multiplicar Elementos</button>
+    </form>
+
+    <script>
+        // Função para criar 10 campos de entrada
+        function criarCampos() {
+            const inputsDiv = document.getElementById("inputs");
+            for (let i = 0; i < 10; i++) {
+                const input = document.createElement("input");
+                input.type = "number";
+                input.placeholder = `Número ${i + 1}`;
+                input.required = true;
+                inputsDiv.appendChild(input);
+                inputsDiv.appendChild(document.createElement("br"));
+            }
+        }
+
+        // Função para multiplicar os elementos e enviar o resultado para a página de saída
+        function multiplicarElementos() {
+            const multiplicador = Number(document.getElementById("multiplicador").value);
+            const valores = Array.from(document.querySelectorAll("#inputs input"))
+                .map(input => Number(input.value));
+            const resultado = valores.map(num => num * multiplicador);
+            localStorage.setItem("resultado", JSON.stringify(resultado));
+            window.location.href = "resultados.html";
+        }
+
+        // Inicializa os campos ao carregar a página
+        criarCampos();
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+    <h1>Vetor de Números</h1>
+    <p>O vetor de números é: [10, 20, 30] e o valor limite é 15.</p>
+    <button onclick="filtrarNumeros()">Filtrar Números Maiores que 15</button>
+
+    <script>
+        // Função para filtrar os números maiores que 15 e armazenar no localStorage
+        function filtrarNumeros() {
+            const numeros = [10, 20, 30];
+            const limite = 15;
+
+            // Filtra os números maiores que o limite
+            const maioresQueLimite = numeros.filter(num => num > limite);
+
+            localStorage.setItem("maioresQueLimite", JSON.stringify(maioresQueLimite));
+            window.location.href = "resultados.html";
+        }
+    </script>
+</body>
+</html>

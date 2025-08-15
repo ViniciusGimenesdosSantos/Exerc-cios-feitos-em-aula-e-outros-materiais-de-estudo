@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+    <h1>Números: 1, 5, 3 e 9</h1>
+    <form id="form">
+        <div id="inputs"></div>
+        <button type="button" onclick="encontrarMaiorElemento()">Encontrar Maior Elemento</button>
+    </form>
+
+    <script>
+        // Função para criar 4 campos de entrada para os valores específicos
+        function criarCampos() {
+            const inputsDiv = document.getElementById("inputs");
+            const valores = [1, 5, 3, 9]; // valores predefinidos
+
+            valores.forEach((valor, index) => {
+                const input = document.createElement("input");
+                input.type = "number";
+                input.value = valor;
+                input.disabled = true;
+                inputsDiv.appendChild(input);
+                inputsDiv.appendChild(document.createElement("br"));
+            });
+        }
+
+        // Função para encontrar o maior elemento e enviar para a página de saída
+        function encontrarMaiorElemento() {
+            const valores = Array.from(document.querySelectorAll("#inputs input"))
+                .map(input => Number(input.value));
+            const maior = Math.max(...valores);
+            localStorage.setItem("maior", maior);
+            window.location.href = "resultados.html";
+        }
+
+        // Inicializa os campos ao carregar a página
+        criarCampos();
+    </script>
+</body>
+</html>

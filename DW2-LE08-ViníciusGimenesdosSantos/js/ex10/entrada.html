@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+    <h1>Matriz de Pares</h1>
+    <p>A matriz é: [[1, 2], [3, 4]]</p>
+    <button onclick="gerarTransposta()">Gerar Matriz Transposta</button>
+
+    <script>
+        // Função para gerar a matriz transposta e armazená-la no localStorage
+        function gerarTransposta() {
+            const matriz = [
+                [1, 2],
+                [3, 4]
+            ];
+
+            // Gera a matriz transposta
+            const transposta = matriz[0].map((_, colIndex) => matriz.map(row => row[colIndex]));
+
+            // Armazena a matriz transposta no localStorage
+            localStorage.setItem("transposta", JSON.stringify(transposta));
+            window.location.href = "resultados.html";
+        }
+    </script>
+</body>
+</html>

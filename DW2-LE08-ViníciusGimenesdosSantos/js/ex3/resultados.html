@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Resultado da Multiplicação dos Elementos</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Recupera o resultado da multiplicação do armazenamento local e exibe o resultado
+        const resultado = JSON.parse(localStorage.getItem("resultado"));
+        document.getElementById("resultado").textContent = `Vetor resultante após a multiplicação: ${resultado.join(", ")}`;
+    </script>
+</body>
+</html>

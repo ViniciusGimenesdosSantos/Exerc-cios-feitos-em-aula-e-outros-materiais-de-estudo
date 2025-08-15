@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Matriz Transposta</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Recupera a matriz transposta do armazenamento local e exibe o resultado
+        const transposta = JSON.parse(localStorage.getItem("transposta"));
+        const resultadoDiv = document.getElementById("resultado");
+
+        // Exibe a matriz transposta
+        resultadoDiv.textContent = `Matriz Transposta: [${transposta.map(row => `[${row.join(", ")}]`).join(", ")}]`;
+    </script>
+</body>
+</html>

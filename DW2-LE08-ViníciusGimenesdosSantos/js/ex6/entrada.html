@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrada de Dados</title>
+</head>
+<body>
+    <h1>Vetor de Frutas</h1>
+    <p>Os valores do vetor são: "maçã", "banana", "maçã", "laranja"</p>
+    <button onclick="contarFrutas()">Contar Ocorrências das Frutas</button>
+
+    <script>
+        // Função para contar as ocorrências de cada fruta e armazenar no localStorage
+        function contarFrutas() {
+            const frutas = ["maçã", "banana", "maçã", "laranja"];
+            const contagem = {};
+
+            // Conta as ocorrências de cada fruta
+            frutas.forEach(f => {
+                contagem[f] = (contagem[f] || 0) + 1;
+            });
+
+            localStorage.setItem("contagemFrutas", JSON.stringify(contagem));
+            window.location.href = "resultados.html";
+        }
+    </script>
+</body>
+</html>

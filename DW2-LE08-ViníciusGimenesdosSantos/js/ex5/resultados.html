@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+</head>
+<body>
+    <h1>Maior Elemento do Vetor</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Recupera o maior elemento do armazenamento local e exibe o resultado
+        const maior = localStorage.getItem("maior");
+        document.getElementById("resultado").textContent = `O maior elemento do vetor é: ${maior}`;
+    </script>
+</body>
+</html>
